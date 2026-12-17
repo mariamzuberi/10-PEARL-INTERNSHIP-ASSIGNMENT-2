@@ -1,0 +1,129 @@
+Suite,Section,Title,Description,Preconditions,Steps,Expected Results,Priority,Type,Milestone,Assigned To,Estimated Time,Reference IDs
+Registration,Registration > Valid Data,Register new user with valid details,"Verify a new user can register with valid name, email and password and is redirected to login.",Staging environment is up and the email address is not already registered.,"1. Open the Online Book Store home page
+2. Click the Register link
+3. Enter full name, valid email, password and confirm password
+4. Accept the terms and conditions
+5. Click Submit",Registration successful; success message displayed; user redirected to the Login page; welcome email sent.,high,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-101
+Registration,Registration > Validation,Register with duplicate email address,Verify registration is blocked when the email address already exists in the system.,A user account already exists with the email john.doe@example.com.,"1. Open the Register page
+2. Enter the already registered email with other valid details
+3. Click Submit",Error message 'Email already registered' is displayed; no duplicate account is created; user stays on the Register page.,high,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-101
+Registration,Registration > Validation,Register with invalid email format,Verify field level validation rejects an incorrectly formatted email address.,Staging environment is up.,"1. Open the Register page
+2. Enter an invalid email such as john.doeATexample
+3. Fill other valid details
+4. Click Submit",Field-level validation error 'Please enter a valid email address' is shown; form is not submitted.,medium,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-101
+Registration,Registration > Validation,Register with weak password,Verify the password policy rejects passwords that do not meet complexity rules.,"Password policy requires minimum 8 characters with upper case, lower case and a digit.","1. Open the Register page
+2. Enter password 'abc123' in password and confirm password
+3. Fill other valid details
+4. Click Submit","Error message 'Password must be at least 8 characters and include upper case, lower case and a number' is shown; registration is blocked.",medium,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-101
+Registration,Registration > Validation,Register with blank mandatory fields,Verify all mandatory fields are enforced when left blank.,Staging environment is up.,"1. Open the Register page
+2. Leave name, email, password and confirm password blank
+3. Click Submit",Required field validation messages appear for every blank mandatory field; no account is created.,high,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-101
+Login,Login > Authentication,Login with valid credentials,Verify an authenticated session is created for valid registered credentials.,User account exists and is not locked.,"1. Open the Login page
+2. Enter valid email and password
+3. Click Login",User is authenticated and redirected to the Home page; user name shown in the header.,critical,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-102
+Login,Login > Failed Attempts,Login with incorrect password,Verify an appropriate error message displays for an incorrect password and no session is created.,Registered user account exists.,"1. Open the Login page
+2. Enter the registered email and a wrong password
+3. Click Login",Error message 'Invalid email or password' is displayed; user is not redirected; no session is created.,high,Automation Candidate,Sprint 2,mariumzuberi2005@gmail.com,1h 30m,REQ-102
+Login,Login > Failed Attempts,Login with unregistered email,Verify the system does not reveal whether an email address exists in the system.,No account exists for the entered email.,"1. Open the Login page
+2. Enter an unregistered email and any password
+3. Click Login",Error message 'Invalid email or password' is displayed without revealing whether the email exists.,high,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-102
+Login,Login > Validation,Login with blank email and password,Verify required field validation on the login form.,Staging environment is up.,"1. Open the Login page
+2. Leave email and password blank
+3. Click Login",Required field validation messages are displayed for both fields; no login attempt is made.,medium,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-102
+Login,Login > Security,Account lockout after 5 failed login attempts,Verify the account is locked after 5 consecutive failed login attempts to prevent brute force attacks.,Registered user account exists and is not locked.,"1. Open the Login page
+2. Enter the registered email and an incorrect password
+3. Repeat the failed login 5 times
+4. Try a 6th attempt",Account is locked for 15 minutes after the 5th failed attempt and message 'Account locked. Try again later' is displayed.,high,Negative,Sprint 1,mariumzuberi2005@gmail.com,45m,"REQ-102, REQ-201"
+Browse Catalog,Catalog > Listing,Browse catalog and view book list,"Verify the catalog displays book cards with cover image, title, author and price.",Staging environment has at least 25 books published.,"1. Open the Online Book Store home page
+2. Click the Browse Catalog link
+3. Observe the first page of the catalog","Catalog page displays book cards with cover image, title, author and price; header shows total book count.",critical,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-103
+Browse Catalog,Catalog > Pagination,Navigate catalog pages using pagination,Verify pagination shows the correct books on each page without duplicates.,Catalog has more than one page of books.,"1. Open the Browse Catalog page
+2. Click Next and note the books on page 2
+3. Click Previous and return to page 1",Page 2 shows the next set of books with no duplicates from page 1; Previous returns to page 1; active page number is highlighted.,medium,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-103
+Browse Catalog,Catalog > Filters,Filter catalog by category,Verify category filtering returns only books belonging to the selected category.,"Catalog contains books from multiple categories such as Fiction, Science and Children.","1. Open the Browse Catalog page
+2. Select the Fiction category filter
+3. Observe the results
+4. Clear the filter",Only books belonging to the Fiction category are listed; result count updates; clearing the filter restores all books.,medium,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-103
+Browse Catalog,Catalog > Sorting,Sort books by price low to high,Verify sorting arranges books in ascending order of price.,Catalog shows books with different prices.,"1. Open the Browse Catalog page
+2. Select Sort by Price - Low to High
+3. Observe the order of displayed prices",Book prices are displayed in ascending order from the lowest to the highest price.,low,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-103
+Search,Search > Title,Search book by exact title,Verify searching by full book title returns the correct book as the top result.,Book 'The Great Gatsby' exists in the catalog.,"1. Click the search box
+2. Type 'The Great Gatsby'
+3. Press Enter or click Search",Search results page displays 'The Great Gatsby' as the top result with its price and author.,high,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-104
+Search,Search > Author,Search books by author name,Verify searching by author name lists all books written by that author.,Books by J.K. Rowling exist in the catalog.,"1. Click the search box
+2. Type 'J.K. Rowling'
+3. Press Enter or click Search",All books written by J.K. Rowling are listed in the results.,medium,Automation Candidate,Sprint 2,mariumzuberi2005@gmail.com,1h 30m,REQ-104
+Search,Search > Empty Results,Search with keyword that returns no results,Verify a friendly empty state message is shown when no books match the search keyword.,No book matches the keyword xyznonexistent123.,"1. Click the search box
+2. Type 'xyznonexistent123'
+3. Press Enter",A friendly message 'No books found for your search' is displayed; no error page or crash occurs.,medium,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-104
+Search,Search > Edge Cases,Search with special characters and script inputs,Verify the search box sanitises malicious input and does not crash the application.,Staging environment is up.,"1. Click the search box
+2. Type the payload <script>alert(1)</script>
+3. Press Enter
+4. Repeat with the payload ' OR 1=1 --","The application does not crash, does not execute the script and returns a normal no results or sanitized result page.",low,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,"REQ-104, REQ-201"
+Book Details,Details > Navigation,Open book details page from catalog,Verify clicking a book in the catalog opens its details page.,At least one book exists in the catalog.,"1. Open the Browse Catalog page
+2. Click on any book title or cover image",The book details page opens showing the full information of the selected book.,high,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-105
+Book Details,Details > Content,Verify fields on book details page,Verify all information fields on the details page match the database record.,Book details page is open.,"1. Open any book details page
+2. Verify title, author, ISBN, price, stock status, description and customer reviews",All fields are displayed with correct values matching the database record.,medium,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-105
+Book Details,Details > Stock,Disable Add to Cart for out-of-stock book,Verify the Add to Cart button is disabled when the book is out of stock.,A book with stock quantity 0 exists in the catalog.,"1. Open the details page of the out-of-stock book
+2. Observe the stock status and the Add to Cart button
+3. Attempt to click Add to Cart",Stock shows 'Out of Stock' and the Add to Cart button is disabled or hidden; item cannot be added.,medium,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,"REQ-105, REQ-106"
+Shopping Cart,Cart > Add Item,Add book to shopping cart,Verify a book is added to the cart with a success message and the cart badge increments.,User is logged in and the book is in stock.,"1. Open an in-stock book details page
+2. Click Add to Cart
+3. Observe the cart icon and the cart page",Success message 'Book added to cart' is shown; cart badge increments by 1; the item appears in the cart with correct price.,critical,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-106
+Shopping Cart,Cart > Update,Update item quantity in cart,Verify line total and grand total recalculate when quantity is changed.,Cart contains one book with quantity 1.,"1. Open the Cart page
+2. Change the quantity from 1 to 3 using the quantity selector
+3. Observe line total and grand total",Line total updates to 3 times the unit price and the grand total updates immediately.,high,Automation Candidate,Sprint 2,mariumzuberi2005@gmail.com,1h 30m,REQ-106
+Shopping Cart,Cart > Remove,Remove item from shopping cart,Verify an item is removed from the cart and totals recalculate.,Cart contains at least one item.,"1. Open the Cart page
+2. Click Remove next to the item
+3. Observe the cart",The item is removed from the cart; totals recalculate; when the last item is removed an empty cart message is shown.,high,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-106
+Shopping Cart,Cart > Persistence,Cart persists after logout and re-login,Verify cart contents are preserved against the user profile across sessions.,User is logged in and the cart contains 2 items.,"1. Log in and add 2 items to the cart
+2. Log out
+3. Log in again with the same credentials
+4. Open the cart",The same 2 items with their quantities are still present in the cart after re-login.,medium,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-106
+Shopping Cart,Cart > Totals,Verify cart total calculation with discount,Verify grand total equals sum of line items minus the applied discount.,Cart contains multiple items; coupon SAVE20 is valid.,"1. Add 2 different books with quantities 2 and 1
+2. Apply coupon SAVE20
+3. Verify grand total",Grand total equals sum of quantity times unit price for all items minus the 20 percent discount.,high,Automation Candidate,Sprint 2,mariumzuberi2005@gmail.com,1h 30m,"REQ-106, REQ-107"
+Shopping Cart,Cart > Edge Cases,Add same book to cart twice,Verify adding the same book twice increases quantity instead of creating a duplicate row.,User is logged in; book is in stock.,"1. Open a book details page and click Add to Cart
+2. Return to the same book and click Add to Cart again
+3. Open the cart",A single cart line is created for the book with quantity increased to 2 instead of a duplicate row.,low,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-106
+Checkout,Checkout > Happy Path,Checkout with valid address and payment,Verify a customer can complete checkout with valid shipping and payment details.,User is logged in; cart contains at least one in-stock item; payment sandbox is available.,"1. Open the cart and click Proceed to Checkout
+2. Enter valid shipping address
+3. Enter valid card details
+4. Click Place Order",Order is placed; user is redirected to the order confirmation page; payment is authorised; stock is decremented.,critical,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-107
+Checkout,Checkout > Payment > Credit Card,Checkout with invalid card number,Verify checkout is blocked when an invalid card number is entered.,User is logged in and cart has items.,"1. Open the checkout page
+2. Enter a syntactically invalid card number 1234 5678 9012 3456
+3. Click Place Order",Card number validation error is displayed; no order is created and no payment is attempted.,high,Automation Candidate,Sprint 2,mariumzuberi2005@gmail.com,1h 30m,REQ-107
+Checkout,Checkout > Address,Checkout with blank shipping address,Verify checkout validates mandatory shipping address fields.,User is logged in and cart has items.,"1. Open the checkout page
+2. Leave address line, city and postal code blank
+3. Click Place Order",Field-level validation errors appear for each blank field; the order is not submitted.,medium,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-107
+Checkout,Checkout > Coupons,Checkout with expired coupon code,Verify an expired coupon is rejected and the order total is unchanged.,Coupon SAVE10 expired on 2026-01-01.,"1. Open the checkout page
+2. Enter coupon code SAVE10
+3. Click Apply
+4. Observe the total",Error message 'Coupon expired' is displayed and the order total remains unchanged.,medium,Negative,Sprint 1,mariumzuberi2005@gmail.com,30m,REQ-107
+Checkout,Checkout > Payment Gateway,Payment authorisation via gateway sandbox,Verify payment is authorised by the gateway and the order is created with a transaction ID.,Payment gateway sandbox credentials configured.,"1. Open the checkout page with items in cart
+2. Enter valid card details
+3. Click Place Order
+4. Observe the gateway response",Payment is authorised by the gateway; order is created; transaction ID is stored with the order.,critical,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-107
+Order Confirmation,Confirmation > Page,Verify order confirmation page,"Verify the confirmation page shows order ID, items, totals, address and estimated delivery date.",An order has just been placed.,"1. Place a valid order
+2. Observe the order confirmation page","Confirmation page shows a unique order ID, ordered items, quantities, order total, shipping address and estimated delivery date.",critical,Smoke,Sprint 1,mariumzuberi2005@gmail.com,45m,REQ-108
+Order Confirmation,Confirmation > Email,Receive order confirmation email,Verify the customer receives an order confirmation email within 5 minutes.,SMTP service in staging is configured and an order has been placed.,"1. Place a valid order
+2. Check the registered email inbox within 5 minutes
+3. Open the confirmation email",Confirmation email containing order ID and summary arrives within 5 minutes.,high,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-108
+Order Confirmation,History > My Orders,Order appears in My Orders history,Verify the most recent order appears at the top of the order history list.,User has placed at least one order.,"1. Log in
+2. Open My Orders from the account menu
+3. Verify the list","The most recent order appears at the top of the list with order ID, date, status and total.",high,Automation Candidate,Sprint 2,mariumzuberi2005@gmail.com,1h 30m,REQ-108
+Order Confirmation,History > Status,Order status Processing to Completed,Verify order status transitions from Processing to Completed after fulfilment.,A paid order exists in the system.,"1. Open My Orders
+2. Check the status of a newly paid order
+3. After fulfilment check the status again",New paid order shows Processing and changes to Completed after fulfilment.,medium,Regression,Sprint 2,mariumzuberi2005@gmail.com,1h,REQ-108
+Security,Security > Password Storage,Verify passwords stored hashed in database,Verify passwords are never stored in plain text in the database.,Read access to the staging database for verification.,"1. Register a new user with a known password
+2. Query the user table for that record
+3. Inspect the password field",Password field contains a salted hash such as bcrypt and never the plain text password.,high,Regression,Sprint 3,mariumzuberi2005@gmail.com,1h,REQ-201
+Security,Security > Injection,SQL injection attempts on search and login,Verify parameterised queries prevent SQL injection and data leaks.,Staging environment is up.,"1. Enter the payload ' OR 1=1 -- in the search box and submit
+2. Enter admin' -- in the login password field
+3. Observe responses",Queries are parameterised; no data is leaked; the application returns normal validation or no result responses.,high,Automation Candidate,Sprint 3,mariumzuberi2005@gmail.com,1h 30m,REQ-201
+Security,Security > Transport,HTTPS enforcement and secure cookies,Verify HTTP redirects to HTTPS and session cookies carry Secure and HttpOnly flags.,Staging site has a valid SSL certificate.,"1. Request the site over http://
+2. Verify redirection to https://
+3. Inspect session cookie attributes",HTTP request redirects to HTTPS; session cookie is set with Secure and HttpOnly flags.,medium,Regression,Sprint 3,mariumzuberi2005@gmail.com,1h,REQ-201
+Performance,Performance > Page Load,Home page load time under normal and peak load,Verify the home page loads within 3 seconds and stays stable at 100 concurrent users.,Staging server: 4 vCPU / 8 GB; test data seeded with 1000 books.,"1. Load the home page 10 times and record average load time
+2. Simulate 100 concurrent users browsing the catalog
+3. Record response times and errors",Home page loads within 3 seconds at normal load; no errors and average response under 5 seconds at 100 concurrent users.,medium,Regression,Sprint 3,mariumzuberi2005@gmail.com,1h 30m,REQ-202

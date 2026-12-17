@@ -1,0 +1,14 @@
+﻿ ID,Title,Suite,Type,Priority,Created,Automation Type,Jira Reference,Assigned To,Created By,Action,Tags / Notes
+TC-1,Navigate catalog pages using pagination,Browse Catalog,regression,medium,12/17/2026,Smoke,REQ-103,-,Mariam Zuberi,,
+TC-2,Filter catalog by category,Browse Catalog,regression,medium,12/17/2026,Regression,REQ-103,-,Mariam Zuberi,,
+TC-3,Sort books by price low to high,Browse Catalog,regression,low,12/17/2026,Regression,REQ-103,-,Mariam Zuberi,,
+TC-4,Verify fields on book details page,Book Details,regression,medium,12/17/2026,Regression,REQ-105,-,Mariam Zuberi,,
+TC-5,Disable Add to Cart for out-of-stock book,Book Details,regression,medium,12/17/2026,Regression,REQ-105,-,Mariam Zuberi,,
+TC-6,Remove item from shopping cart,Shopping Cart,regression,high,12/17/2026,Smoke,REQ-106,-,Mariam Zuberi,,
+TC-7,Cart persists after logout and re-login,Shopping Cart,regression,medium,12/17/2026,Smoke,REQ-106,-,Mariam Zuberi,,
+TC-8,Payment authorisation via gateway sandbox,Checkout,regression,critical,12/17/2026,Regression,REQ-107,-,Mariam Zuberi,,
+TC-9,Receive order confirmation email,Order Confirmation,regression,high,12/17/2026,To Automate,REQ-108,-,Mariam Zuberi,,1 additional tag (shown as +1)
+TC-10,Order status Processing to Completed,Order Confirmation,regression,medium,12/17/2026,Regression,REQ-108,-,Mariam Zuberi,,1 additional tag (shown as +1)
+TC-11,Verify passwords stored hashed in database,Security,regression,high,12/17/2026,To Automate,REQ-201,-,Mariam Zuberi,,
+TC-12,HTTPS enforcement and secure cookies,Security,regression,medium,12/17/2026,Smoke,REQ-201,-,Mariam Zuberi,,1 additional tag (shown as +1)
+TC-13,Home page load time under normal and peak load,Performance,regression,medium,12/17/2026,Regression,REQ-202,-,Mariam Zuberi,,
